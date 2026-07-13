@@ -26,4 +26,37 @@ vim.opt.wildmode = "longest:full,full"
 vim.opt.wildignorecase = true
 vim.opt.path:append("**")
 
+-- enable solargraph
+vim.lsp.config("solargraph", {
+  cmd = { "solargraph", "stdio" },
+  filetypes = { "ruby" },
+  root_markers = { "Gemfile", ".git" },
+  settings = {
+    solargraph = {
+      diagnostics = true,
+      formatting = true,
+      completion = true,
+    },
+  },
+})
+vim.lsp.config("ruby-lsp", {
+  cmd = { "ruby-lsp" },
+  filetypes = { "ruby" },
+  root_markers = { "Gemfile", ".git" },
+  init_options = {
+    formatter = "auto",
+  },
 
+  settings = {
+    rubyLsp = {
+      enableExperimentalFeatures = true,
+    },
+  },
+})
+vim.lsp.config("sorbet", {
+  cmd = { 'srb', 'tc', '--lsp' },
+  filetypes = { 'ruby' },
+  root_markers = { 'Gemfile', '.git' },
+})
+vim.lsp.enable('solargraph')
+vim.lsp.enable('ruby-lsp')
