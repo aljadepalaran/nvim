@@ -26,4 +26,5 @@ vim.opt.wildmode = "longest:full,full"
 vim.opt.wildignorecase = true
 vim.opt.path:append("**")
 
-
+-- set leader key
+vim.g.mapleader = " "
